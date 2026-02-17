@@ -1,0 +1,20 @@
+//$primary: rgb(236, 128, 17);
+//$primary: rgb(0, 0, 50, 1);
+$primary: rgb(247, 100, 7);
+$secondary: rgb(249, 211, 169);
+
+$font-family-sans-serif: "Comic Neue", cursive;
+$font-size-base: 1rem;
+$line-height-base: 1.2;
+
+$border-radius: 0.4vw;
+
+@import "~bootstrap/scss/bootstrap";
+
+.chat-content-smaller-headings h1 { font-size: 1.5rem !important; }
+.chat-content-smaller-headings h2 { font-size: 1.4rem !important; }
+.chat-content-smaller-headings h3 { font-size: 1.3rem !important; }
+.chat-content-smaller-headings h4 { font-size: 1.2rem !important; }
+.chat-content-smaller-headings h5 { font-size: 1.1rem !important; }
+.chat-content-smaller-headings h6 { font-size: 1.0rem !important; }
+.chat-content-smaller-headings p { margin: 0.5rem 0 !important; }

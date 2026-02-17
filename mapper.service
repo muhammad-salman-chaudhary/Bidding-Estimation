@@ -1,0 +1,21 @@
+# sudo vim /etc/systemd/system/mapper.service 
+
+[Unit]
+Description=Python Backend Application
+After=network.target
+
+[Service]
+User=azureuser
+Group=azureuser
+WorkingDirectory=/home/azureuser/app/backend
+ExecStart=/home/azureuser/app/backend/.venv/bin/fastapi run --workers 1 main.py
+
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+

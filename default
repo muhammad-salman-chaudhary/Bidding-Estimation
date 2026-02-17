@@ -1,0 +1,39 @@
+# vim /etc/nginx/sites-available/default
+server {
+        server_name sku-mapper.eastus2.cloudapp.azure.com;
+
+        location / {
+                root /home/azureuser/app/frontend_build;
+                try_files $uri /index.html;
+        }
+
+        location /api {
+                proxy_pass http://0.0.0.0:8000;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection 'upgrade';
+                proxy_set_header Host $host;
+                proxy_cache_bypass $http_upgrade;
+
+                proxy_connect_timeout 300s;  # Time to establish a connection with the upstream server
+                proxy_send_timeout 300s;     # Time to send a request to the upstream server
+                proxy_read_timeout 300s;     # Time to read a response from the upstream server
+        }
+        listen 443 ssl; # managed by Certbot
+        ssl_certificate /etc/letsencrypt/live/sku-mapper.eastus2.cloudapp.azure.com/fullchain.pem; # managed by Certbot
+        ssl_certificate_key /etc/letsencrypt/live/sku-mapper.eastus2.cloudapp.azure.com/privkey.pem; # managed by Certbot
+        # include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+        # ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+        if ($host = sku-mapper.eastus2.cloudapp.azure.com) {
+                return 301 https://$host$request_uri;
+        } # managed by Certbot
+
+        listen 80;
+
+        server_name sku-mapper.eastus2.cloudapp.azure.com;
+        return 404; # managed by Certbot
+}
+

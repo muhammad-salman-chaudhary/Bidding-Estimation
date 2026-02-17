@@ -1,0 +1,41 @@
+{
+  "name": "activity-planner-vite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "backend": "cd ../backend && .venv/bin/fastapi dev --app app",
+    "dev": "concurrently --pad-prefix --names backend,frontend -c red.bgBlack,blue.bgBlack \"npm run backend\" \"DEV=true npm run start\""
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "date-fns": "^4.1.0",
+    "eventsource-parser": "^3.0.0",
+    "js-base64": "^3.7.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "react-router": "^7.1.5",
+    "react-router-dom": "^7.7.0",
+    "react-select": "^5.10.0",
+    "react-use": "^17.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react-swc": "^3.5.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.19.0",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.18",
+    "globals": "^15.14.0",
+    "sass-embedded": "^1.87.0",
+    "vite": "^6.1.0"
+  }
+}
